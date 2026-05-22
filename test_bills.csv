@@ -1,0 +1,6 @@
+BillNo,Vendor,Amount,DueDate,Description
+BILL001,Office Supplies Co,150.00,2025-10-15,Office supplies purchase
+BILL002,Software Inc,99.00,2025-10-20,Monthly software subscription
+BILL003,Marketing Agency,500.00,2025-10-25,Marketing campaign expenses
+BILL004,Utilities Corp,300.00,2025-10-30,Monthly utilities payment
+BILL005,Equipment Store,1200.00,2025-11-05,Office equipment purchase

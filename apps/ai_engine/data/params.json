@@ -1,0 +1,14 @@
+{
+  "confidence_threshold": 0.7,
+  "impact_thresholds": {
+    "high": 0.8,
+    "medium": 0.6,
+    "low": 0.4
+  },
+  "category_weights": {
+    "Cashflow": 1.0,
+    "Compliance": 1.0,
+    "Ops": 1.0
+  },
+  "last_updated": "2025-10-27T01:34:58.588792"
+}

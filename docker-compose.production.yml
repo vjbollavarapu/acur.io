@@ -1,0 +1,277 @@
+version: '3.8'
+
+services:
+  # Load Balancer (Nginx)
+  nginx:
+    image: nginx:alpine
+    container_name: acurio-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/ssl:/etc/nginx/ssl
+      - ./nginx/logs:/var/log/nginx
+    depends_on:
+      - backend-1
+      - backend-2
+      - frontend
+    networks:
+      - acurio-network
+
+  # Backend Instances (Multiple for horizontal scaling)
+  backend-1:
+    build:
+      context: ./apps/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    container_name: acurio-backend-1
+    environment:
+      - DATABASE_URL=postgresql://acurio_user:acurio_password@postgres-primary:5432/acurio_db
+      - REDIS_URL=redis://redis-cluster:6379/0
+      - CELERY_BROKER_URL=redis://redis-cluster:6379/1
+      - INSTANCE_ID=backend-1
+    volumes:
+      - ./apps/backend:/app
+      - backend-media-1:/app/media
+    depends_on:
+      - postgres-primary
+      - redis-cluster
+    networks:
+      - acurio-network
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  backend-2:
+    build:
+      context: ./apps/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    container_name: acurio-backend-2
+    environment:
+      - DATABASE_URL=postgresql://acurio_user:acurio_password@postgres-primary:5432/acurio_db
+      - REDIS_URL=redis://redis-cluster:6379/0
+      - CELERY_BROKER_URL=redis://redis-cluster:6379/1
+      - INSTANCE_ID=backend-2
+    volumes:
+      - ./apps/backend:/app
+      - backend-media-2:/app/media
+    depends_on:
+      - postgres-primary
+      - redis-cluster
+    networks:
+      - acurio-network
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Frontend (Static build served by Nginx)
+  frontend:
+    build:
+      context: ./apps/frontend
+      dockerfile: ../../docker/Dockerfile.frontend
+    container_name: acurio-frontend
+    volumes:
+      - frontend-static:/app/out
+    networks:
+      - acurio-network
+
+  # Database Primary
+  postgres-primary:
+    image: postgres:15-alpine
+    container_name: acurio-postgres-primary
+    environment:
+      - POSTGRES_DB=acurio_db
+      - POSTGRES_USER=acurio_user
+      - POSTGRES_PASSWORD=acurio_password
+      - POSTGRES_REPLICATION_MODE=master
+      - POSTGRES_REPLICATION_USER=replicator
+      - POSTGRES_REPLICATION_PASSWORD=replicator_password
+    volumes:
+      - postgres-primary-data:/var/lib/postgresql/data
+      - ./postgres/init-master.sql:/docker-entrypoint-initdb.d/init-master.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - acurio-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+
+  # Database Replica
+  postgres-replica:
+    image: postgres:15-alpine
+    container_name: acurio-postgres-replica
+    environment:
+      - POSTGRES_DB=acurio_db
+      - POSTGRES_USER=acurio_user
+      - POSTGRES_PASSWORD=acurio_password
+      - POSTGRES_REPLICATION_MODE=slave
+      - POSTGRES_REPLICATION_USER=replicator
+      - POSTGRES_REPLICATION_PASSWORD=replicator_password
+      - POSTGRES_MASTER_HOST=postgres-primary
+    volumes:
+      - postgres-replica-data:/var/lib/postgresql/data
+    depends_on:
+      - postgres-primary
+    networks:
+      - acurio-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 1G
+
+  # Redis Cluster
+  redis-cluster:
+    image: redis:7-alpine
+    container_name: acurio-redis-cluster
+    command: redis-server --appendonly yes --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendfilename appendonly.aof --port 6379
+    volumes:
+      - redis-cluster-data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - acurio-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 1G
+
+  # Celery Workers (Multiple instances)
+  celery-worker-1:
+    build:
+      context: ./apps/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    container_name: acurio-celery-worker-1
+    command: celery -A backend worker --loglevel=info --hostname=worker1@%h
+    environment:
+      - DATABASE_URL=postgresql://acurio_user:acurio_password@postgres-primary:5432/acurio_db
+      - REDIS_URL=redis://redis-cluster:6379/0
+      - CELERY_BROKER_URL=redis://redis-cluster:6379/1
+    volumes:
+      - ./apps/backend:/app
+    depends_on:
+      - postgres-primary
+      - redis-cluster
+    networks:
+      - acurio-network
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  celery-worker-2:
+    build:
+      context: ./apps/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    container_name: acurio-celery-worker-2
+    command: celery -A backend worker --loglevel=info --hostname=worker2@%h
+    environment:
+      - DATABASE_URL=postgresql://acurio_user:acurio_password@postgres-primary:5432/acurio_db
+      - REDIS_URL=redis://redis-cluster:6379/0
+      - CELERY_BROKER_URL=redis://redis-cluster:6379/1
+    volumes:
+      - ./apps/backend:/app
+    depends_on:
+      - postgres-primary
+      - redis-cluster
+    networks:
+      - acurio-network
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Celery Beat (Scheduler)
+  celery-beat:
+    build:
+      context: ./apps/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    container_name: acurio-celery-beat
+    command: celery -A backend beat --loglevel=info
+    environment:
+      - DATABASE_URL=postgresql://acurio_user:acurio_password@postgres-primary:5432/acurio_db
+      - REDIS_URL=redis://redis-cluster:6379/0
+      - CELERY_BROKER_URL=redis://redis-cluster:6379/1
+    volumes:
+      - ./apps/backend:/app
+    depends_on:
+      - postgres-primary
+      - redis-cluster
+    networks:
+      - acurio-network
+
+  # Monitoring Stack
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: acurio-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./monitoring/prometheus/rules:/etc/prometheus/rules
+      - prometheus-data:/prometheus
+    networks:
+      - acurio-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: acurio-grafana
+    ports:
+      - "3001:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=acurio123
+    networks:
+      - acurio-network
+
+volumes:
+  postgres-primary-data:
+  postgres-replica-data:
+  redis-cluster-data:
+  backend-media-1:
+  backend-media-2:
+  frontend-static:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  acurio-network:
+    driver: bridge

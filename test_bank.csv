@@ -1,0 +1,11 @@
+Date,Reference,Description,Amount,Currency,Account
+2025-10-01,BANK001,Payment from Customer A,5000.00,USD,Main Account
+2025-10-02,BANK002,Office Supplies Purchase,150.00,USD,Main Account
+2025-10-03,BANK003,Payment from Customer B,3200.00,USD,Main Account
+2025-10-04,BANK004,Software Subscription,99.00,USD,Main Account
+2025-10-05,BANK005,Payment from Customer C,7500.00,USD,Main Account
+2025-10-06,BANK006,Marketing Expenses,500.00,USD,Main Account
+2025-10-07,BANK007,Payment from Customer D,2100.00,USD,Main Account
+2025-10-08,BANK008,Utilities Payment,300.00,USD,Main Account
+2025-10-09,BANK009,Payment from Customer E,4500.00,USD,Main Account
+2025-10-10,BANK010,Equipment Purchase,1200.00,USD,Main Account

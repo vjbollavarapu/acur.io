@@ -1,0 +1,6 @@
+InvoiceNo,Customer,Amount,IssueDate,Description
+INV001,Customer A,5000.00,2025-10-01,Service payment
+INV002,Customer B,3200.00,2025-10-03,Product sales
+INV003,Customer C,7500.00,2025-10-05,Consulting services
+INV004,Customer D,2100.00,2025-10-07,Software license
+INV005,Customer E,4500.00,2025-10-09,Support services

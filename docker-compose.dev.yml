@@ -1,0 +1,183 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: acurio-postgres
+    environment:
+      POSTGRES_DB: acurio_db
+      POSTGRES_USER: acurio_user
+      POSTGRES_PASSWORD: acurio_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U acurio_user -d acurio_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - acurio-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: acurio-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - acurio-network
+
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    container_name: acurio-backend
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./apps/backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - ALLOWED_HOSTS=localhost,127.0.0.1,backend,frontend
+      - POSTGRES_DB=acurio_db
+      - POSTGRES_USER=acurio_user
+      - POSTGRES_PASSWORD=acurio_password
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - FRONTEND_URL=http://localhost:3000
+      - AI_ENGINE_URL=http://ai-engine:8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - acurio-network
+
+  celery:
+    build:
+      context: ./apps/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    container_name: acurio-celery
+    command: celery -A backend worker -l info
+    volumes:
+      - ./apps/backend:/app
+    environment:
+      - DEBUG=True
+      - POSTGRES_DB=acurio_db
+      - POSTGRES_USER=acurio_user
+      - POSTGRES_PASSWORD=acurio_password
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+      - backend
+    networks:
+      - acurio-network
+
+  celery-beat:
+    build:
+      context: ./apps/backend
+      dockerfile: ../../docker/Dockerfile.backend
+    container_name: acurio-celery-beat
+    command: celery -A backend beat -l info
+    volumes:
+      - ./apps/backend:/app
+    environment:
+      - DEBUG=True
+      - POSTGRES_DB=acurio_db
+      - POSTGRES_USER=acurio_user
+      - POSTGRES_PASSWORD=acurio_password
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - AI_ENGINE_URL=http://ai-engine:8001
+    depends_on:
+      - postgres
+      - redis
+      - backend
+    networks:
+      - acurio-network
+
+  ai-engine:
+    build:
+      context: ./apps/ai_engine
+      dockerfile: ../../docker/Dockerfile.ai-engine
+    container_name: acurio-ai-engine
+    command: python run.py
+    volumes:
+      - ./apps/ai_engine:/app
+      - ai_engine_logs:/app/logs
+    ports:
+      - "8001:8001"
+    environment:
+      - DEBUG=False
+      - LOG_LEVEL=INFO
+      - HOST=0.0.0.0
+      - PORT=8001
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:8000,http://backend:8000
+      - DJANGO_BACKEND_URL=http://backend:8000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - acurio-network
+
+  frontend:
+    build:
+      context: ./apps/frontend
+      dockerfile: ../../docker/Dockerfile.frontend
+      target: development
+    container_name: acurio-frontend
+    command: npm run dev
+    volumes:
+      - ./apps/frontend:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api
+      - NEXT_PUBLIC_API_PUBLIC_URL=http://localhost:8000/api/public
+      - NEXT_PUBLIC_API_TENANT_URL=http://localhost:8000/api/tenant
+      - NEXT_PUBLIC_API_ADMIN_URL=http://localhost:8000/api/admin
+      - NEXT_PUBLIC_APP_NAME=Acurio
+      - NEXT_PUBLIC_APP_VERSION=1.0.0
+    depends_on:
+      - backend
+    networks:
+      - acurio-network
+
+volumes:
+  postgres_data:
+    driver: local
+  ai_engine_logs:
+    driver: local
+
+networks:
+  acurio-network:
+    driver: bridge
+

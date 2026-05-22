@@ -1,0 +1,17 @@
+AccountCode,AccountName,Debit,Credit
+1000,Cash and Cash Equivalents,25000.00,0.00
+1100,Accounts Receivable,15000.00,0.00
+1200,Inventory,8000.00,0.00
+1300,Prepaid Expenses,2000.00,0.00
+1400,Property Plant & Equipment,50000.00,0.00
+1500,Accumulated Depreciation,0.00,10000.00
+2000,Accounts Payable,0.00,5000.00
+2100,Accrued Expenses,0.00,2000.00
+2200,Short-term Debt,0.00,10000.00
+3000,Long-term Debt,0.00,25000.00
+4000,Common Stock,0.00,50000.00
+5000,Retained Earnings,0.00,15000.00
+6000,Revenue,0.00,75000.00
+7000,Cost of Goods Sold,30000.00,0.00
+8000,Operating Expenses,15000.00,0.00
+9000,Interest Expense,1000.00,0.00

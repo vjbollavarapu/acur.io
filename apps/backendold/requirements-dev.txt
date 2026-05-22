@@ -1,0 +1,71 @@
+# Development and testing dependencies
+pytest==7.4.3
+pytest-django==4.7.0
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+pytest-xdist==3.5.0
+pytest-asyncio==0.21.1
+
+# Load testing
+locust==2.17.0
+pandas==2.1.4  # For CSV result parsing
+matplotlib==3.8.2  # For performance charts
+seaborn==0.13.0  # For statistical visualization
+
+# Code quality
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+mypy==1.7.1
+bandit==1.7.5
+safety==2.3.5
+
+# API testing
+requests==2.31.0
+responses==0.24.1
+
+# Database testing
+factory-boy==3.3.0
+faker==20.1.0
+
+# Mock and fixtures
+freezegun==1.2.2
+model-bakery==1.17.0
+
+# Coverage reporting
+coverage==7.3.2
+
+# Performance testing
+django-silk==5.0.4
+memory-profiler==0.61.0
+
+# Documentation
+sphinx==7.2.6
+sphinx-rtd-theme==1.3.0
+
+# Development tools
+django-debug-toolbar==4.2.0
+django-extensions==3.2.3
+ipython==8.17.2
+
+# Environment management
+python-dotenv==1.0.0
+
+# HTTP client for testing
+httpx==0.25.2
+
+# File handling for tests
+openpyxl==3.1.2
+xlrd==2.0.1
+
+# PDF handling for tests
+PyMuPDF==1.23.8
+pdfplumber==0.10.3
+pytesseract==0.3.10
+
+# AI/ML testing
+openai==1.3.7
+anthropic==0.7.7
+
+# Stripe testing
+stripe==7.8.0

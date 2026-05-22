@@ -1,0 +1,24 @@
+{
+  "test-tenant-123": {
+    "total_feedback": 1,
+    "helpful_count": 1,
+    "categories": {
+      "match_rate": {
+        "count": 1,
+        "total_value": 0.85,
+        "avg_value": 0.85
+      },
+      "estimated_gst": {
+        "count": 1,
+        "total_value": 450.0,
+        "avg_value": 450.0
+      },
+      "net_cash": {
+        "count": 1,
+        "total_value": 2500.0,
+        "avg_value": 2500.0
+      }
+    },
+    "last_updated": "2025-10-27T01:34:58.578202"
+  }
+}

@@ -1,0 +1,1 @@
+{"tenant_id": "test-tenant-123", "insight_id": "test-insight-456", "helpful": true, "notes": "Test feedback for verification", "signals": {"match_rate": 0.85, "estimated_gst": 450.0, "net_cash": 2500.0}, "timestamp": "2025-10-27T01:34:58.563894"}

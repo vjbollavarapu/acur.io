@@ -1,0 +1,52 @@
+# AI Engine Dockerfile for Acurio - Multi-stage build
+FROM python:3.11-slim as base
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    gcc \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better caching
+COPY apps/ai_engine/requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Development stage
+FROM base as development
+COPY apps/ai_engine/ .
+RUN mkdir -p /app/logs
+EXPOSE 8001
+CMD ["python", "run.py"]
+
+# Production stage
+FROM base as production
+
+# Install production dependencies
+RUN pip install gunicorn
+
+# Copy application code
+COPY apps/ai_engine/ .
+
+# Create non-root user
+RUN adduser --disabled-password --gecos '' appuser && \
+    chown -R appuser:appuser /app
+USER appuser
+
+# Create directories
+RUN mkdir -p /app/logs /app/models
+
+# Expose port
+EXPOSE 8001
+
+# Health check
+HEALTHCHECK --interval=60s --timeout=30s --start-period=120s --retries=3 \
+    CMD curl -f http://localhost:8001/health || exit 1
+
+# Run with Gunicorn for production
+CMD ["gunicorn", "main:app", "-w", "2", "-k", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8001", "--timeout", "300"]
