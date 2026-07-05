@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2024-01-01",
+    "description": "Test Transaction 1",
+    "amount": 100.00,
+    "account": "Checking",
+    "category": "Income"
+  },
+  {
+    "date": "2024-01-02",
+    "description": "Test Transaction 2",
+    "amount": -50.00,
+    "account": "Checking",
+    "category": "Expense"
+  },
+  {
+    "date": "2024-01-03",
+    "description": "Test Transaction 3",
+    "amount": 25.50,
+    "account": "Savings",
+    "category": "Income"
+  }
+]

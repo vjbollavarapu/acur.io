@@ -1,0 +1,16 @@
+{
+  "name": "acurio-frontend-tests",
+  "version": "1.0.0",
+  "description": "Frontend testing dependencies for Acurio",
+  "scripts": {
+    "test:journey": "node user_journey_cli.js",
+    "test:journey:verbose": "node user_journey_cli.js --verbose",
+    "test:journey:no-headless": "node user_journey_cli.js --no-headless"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  },
+  "devDependencies": {
+    "puppeteer": "^21.0.0"
+  }
+}

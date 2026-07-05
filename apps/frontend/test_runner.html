@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acurio User Journey Test Runner</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2F80ED;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .test-list {
+            list-style: none;
+            padding: 0;
+        }
+        .test-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        .test-list li:last-child {
+            border-bottom: none;
+        }
+        .test-icon {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        button {
+            background: #2F80ED;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #1e5bb8;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .secondary {
+            background: #6c757d;
+        }
+        .secondary:hover {
+            background: #545b62;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .status.waiting {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .status.running {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            margin-top: 20px;
+        }
+        .prerequisites {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .prerequisites h4 {
+            margin-top: 0;
+            color: #0066cc;
+        }
+        .prerequisites ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .prerequisites li {
+            margin: 5px 0;
+        }
+        .test-results {
+            margin-top: 20px;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+        }
+        .test-result.pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        .test-result.fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .test-result .icon {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Acurio User Journey Test Runner</h1>
+        <p class="subtitle">Comprehensive frontend testing for the complete user experience</p>
+        
+        <div class="prerequisites">
+            <h4>📋 Prerequisites</h4>
+            <ul>
+                <li>✅ Django Backend running on <code>http://localhost:8000</code></li>
+                <li>✅ AI Engine running on <code>http://localhost:8001</code></li>
+                <li>✅ Next.js Frontend running on <code>http://localhost:3000</code></li>
+                <li>✅ Test user credentials: <code>admin@acurio.com</code> / <code>admin123</code></li>
+            </ul>
+        </div>
+        
+        <div class="controls">
+            <button id="startTest" onclick="startUserJourneyTest()">🚀 Start User Journey Test</button>
+            <button id="clearConsole" onclick="clearConsole()" class="secondary">🗑️ Clear Console</button>
+            <button id="openApp" onclick="openApp()" class="secondary">🌐 Open Acurio App</button>
+        </div>
+        
+        <div id="status" class="status waiting">
+            Ready to start user journey test. Click "Start User Journey Test" to begin.
+        </div>
+        
+        <div class="test-section">
+            <h3>🎯 Test Journey Steps</h3>
+            <ol class="test-list">
+                <li><span class="test-icon">🔐</span> Login → /auth/login (JWT OK)</li>
+                <li><span class="test-icon">📊</span> Navigate to /app/dashboard → load KPIs (Advisory)</li>
+                <li><span class="test-icon">🔄</span> Go to /app/reconciliation → run reconciliation → see MatchRateCard</li>
+                <li><span class="test-icon">📋</span> Go to /app/compliance → upload TB → run tax analysis → see Estimated GST card</li>
+                <li><span class="test-icon">📈</span> Go to /app/compliance/forecast → Run Forecast → see chart line update</li>
+                <li><span class="test-icon">🤖</span> Go to /app/advisory → click "Refresh Insights" → cards populate</li>
+                <li><span class="test-icon">👍</span> On one card, click "Helpful 👍" → toast "Feedback saved"</li>
+                <li><span class="test-icon">🔔</span> Open NotificationBell → unread count decreases when clicked</li>
+                <li><span class="test-icon">💳</span> Navigate to /app/creditcontrol → click "Auto Detect Overdues" → table updates</li>
+                <li><span class="test-icon">📝</span> Open Decision History tab → confirm recent actions logged</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎨 Expected UI Behaviors</h3>
+            <ul class="test-list">
+                <li><span class="test-icon">🧭</span> Sidebar navigation consistent across all pages</li>
+                <li><span class="test-icon">🔔</span> Topbar: NotificationBell badge count correct</li>
+                <li><span class="test-icon">📊</span> All charts render without console errors</li>
+                <li><span class="test-icon">🔒</span> No unauthorized API responses (403/401)</li>
+            </ul>
+        </div>
+        
+        <div id="testResults" class="test-results" style="display: none;">
+            <h3>📊 Test Results</h3>
+            <div id="resultsList"></div>
+        </div>
+        
+        <div id="consoleOutput" class="console-output" style="display: none;"></div>
+    </div>
+
+    <script>
+        let testRunner = null;
+        let originalConsoleLog = console.log;
+        let originalConsoleError = console.error;
+        let originalConsoleWarn = console.warn;
+        let consoleOutput = '';
+
+        function updateStatus(message, type = 'waiting') {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+        }
+
+        function addConsoleOutput(message, type = 'log') {
+            const timestamp = new Date().toLocaleTimeString();
+            const prefix = type === 'error' ? '❌' : type === 'warn' ? '⚠️' : 'ℹ️';
+            consoleOutput += `[${timestamp}] ${prefix} ${message}\n`;
+            
+            const consoleEl = document.getElementById('consoleOutput');
+            consoleEl.textContent = consoleOutput;
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+            consoleEl.style.display = 'block';
+        }
+
+        function clearConsole() {
+            consoleOutput = '';
+            document.getElementById('consoleOutput').textContent = '';
+            document.getElementById('consoleOutput').style.display = 'none';
+            document.getElementById('testResults').style.display = 'none';
+            document.getElementById('resultsList').innerHTML = '';
+        }
+
+        function openApp() {
+            window.open('http://localhost:3000', '_blank');
+        }
+
+        function startUserJourneyTest() {
+            updateStatus('Starting user journey test...', 'running');
+            
+            // Override console methods to capture output
+            console.log = (...args) => {
+                originalConsoleLog.apply(console, args);
+                addConsoleOutput(args.join(' '), 'log');
+            };
+            
+            console.error = (...args) => {
+                originalConsoleError.apply(console, args);
+                addConsoleOutput(args.join(' '), 'error');
+            };
+            
+            console.warn = (...args) => {
+                originalConsoleWarn.apply(console, args);
+                addConsoleOutput(args.join(' '), 'warn');
+            };
+
+            // Load and run the test
+            const script = document.createElement('script');
+            script.src = 'user_journey_test.js';
+            script.onload = () => {
+                testRunner = new UserJourneyTest();
+                testRunner.runCompleteJourney().then(results => {
+                    displayResults(results);
+                    updateStatus(`Test completed: ${results.passed}/${results.total} tests passed`, 
+                                results.passed === results.total ? 'success' : 'error');
+                }).catch(error => {
+                    console.error('Test failed:', error);
+                    updateStatus('Test failed with error', 'error');
+                });
+            };
+            script.onerror = () => {
+                console.error('Failed to load test script');
+                updateStatus('Failed to load test script', 'error');
+            };
+            document.head.appendChild(script);
+        }
+
+        function displayResults(results) {
+            const resultsEl = document.getElementById('testResults');
+            const resultsListEl = document.getElementById('resultsList');
+            
+            resultsEl.style.display = 'block';
+            resultsListEl.innerHTML = '';
+            
+            results.results.forEach(result => {
+                const resultEl = document.createElement('div');
+                resultEl.className = `test-result ${result.success ? 'pass' : 'fail'}`;
+                resultEl.innerHTML = `
+                    <span class="icon">${result.success ? '✅' : '❌'}</span>
+                    <span>${result.test}</span>
+                    ${result.message ? `<div style="font-size: 12px; margin-top: 4px; opacity: 0.8;">${result.message}</div>` : ''}
+                `;
+                resultsListEl.appendChild(resultEl);
+            });
+        }
+
+        // Check if servers are running
+        async function checkServers() {
+            try {
+                const backendResponse = await fetch('http://localhost:8000/api/health/');
+                const aiEngineResponse = await fetch('http://localhost:8001/health');
+                const frontendResponse = await fetch('http://localhost:3000');
+                
+                const backendOk = backendResponse.ok;
+                const aiEngineOk = aiEngineResponse.ok;
+                const frontendOk = frontendResponse.ok;
+                
+                if (backendOk && aiEngineOk && frontendOk) {
+                    updateStatus('All servers are running. Ready to start test!', 'success');
+                } else {
+                    updateStatus(`Some servers not running. Backend: ${backendOk ? '✅' : '❌'}, AI Engine: ${aiEngineOk ? '✅' : '❌'}, Frontend: ${frontendOk ? '✅' : '❌'}`, 'error');
+                }
+            } catch (error) {
+                updateStatus('Cannot connect to servers. Please ensure all services are running.', 'error');
+            }
+        }
+
+        // Check servers on page load
+        window.addEventListener('load', checkServers);
+    </script>
+</body>
+</html>

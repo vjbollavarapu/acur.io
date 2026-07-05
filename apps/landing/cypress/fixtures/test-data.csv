@@ -1,0 +1,6 @@
+Date,Description,Amount,Account,Category
+2024-01-01,Test Transaction 1,100.00,Checking,Income
+2024-01-02,Test Transaction 2,-50.00,Checking,Expense
+2024-01-03,Test Transaction 3,25.50,Savings,Income
+2024-01-04,Test Transaction 4,-75.25,Checking,Expense
+2024-01-05,Test Transaction 5,200.00,Savings,Income

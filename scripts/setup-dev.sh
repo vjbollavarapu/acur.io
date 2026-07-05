@@ -90,7 +90,7 @@ print_success "Backend dependencies installed"
 # Create .env file if it doesn't exist
 if [ ! -f ".env" ]; then
     print_info "Creating backend .env file..."
-    cp env.example .env
+    cp .env.example .env
     print_success "Backend .env file created (please update with your settings)"
 else
     print_success "Backend .env file already exists"
@@ -135,7 +135,7 @@ print_success "Frontend dependencies installed"
 # Create .env.local file if it doesn't exist
 if [ ! -f ".env.local" ]; then
     print_info "Creating frontend .env.local file..."
-    cp env.example .env.local
+    cp .env.example .env.local
     print_success "Frontend .env.local file created"
 else
     print_success "Frontend .env.local file already exists"

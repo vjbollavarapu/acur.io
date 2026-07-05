@@ -1,0 +1,6 @@
+Date,Description,Amount,Account,Category,Reference
+2024-01-15,Office Supplies Purchase,125.50,1234-5678-9012-3456,Office Expenses,REF001
+2024-01-16,Client Payment Received,2500.00,1234-5678-9012-3456,Revenue,REF002
+2024-01-17,Software Subscription,99.99,1234-5678-9012-3456,Software,REF003
+2024-01-18,Bank Transfer Out,500.00,1234-5678-9012-3456,Transfer,REF004
+2024-01-19,Consulting Fee,1500.00,1234-5678-9012-3456,Revenue,REF005

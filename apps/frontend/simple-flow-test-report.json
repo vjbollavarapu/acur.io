@@ -1,0 +1,181 @@
+{
+  "tests": [
+    {
+      "name": "Landing Page",
+      "url": "/",
+      "status": 200,
+      "success": true,
+      "contentLength": 6105,
+      "hasReactContent": false,
+      "redirectsToLogin": false
+    },
+    {
+      "name": "Login Page",
+      "url": "/auth/login",
+      "status": 200,
+      "success": true,
+      "contentLength": 7700,
+      "hasForm": false,
+      "hasSubmitButton": false
+    },
+    {
+      "name": "Register Page",
+      "url": "/auth/register",
+      "status": 200,
+      "success": true,
+      "contentLength": 7710,
+      "hasForm": false,
+      "hasSubmitButton": false
+    },
+    {
+      "name": "Platform Login",
+      "url": "/platform/login",
+      "status": 200,
+      "success": true,
+      "contentLength": 7128,
+      "hasForm": false,
+      "hasSubmitButton": false
+    },
+    {
+      "name": "Dashboard",
+      "url": "/dashboard",
+      "status": 307,
+      "success": false,
+      "contentLength": 11,
+      "hasAuthContent": true
+    },
+    {
+      "name": "Reconciliation",
+      "url": "/reconciliation",
+      "status": 307,
+      "success": false,
+      "contentLength": 11,
+      "hasAuthContent": true
+    },
+    {
+      "name": "Compliance",
+      "url": "/compliance",
+      "status": 307,
+      "success": false,
+      "contentLength": 11,
+      "hasAuthContent": true
+    },
+    {
+      "name": "Advisory",
+      "url": "/advisory",
+      "status": 307,
+      "success": false,
+      "contentLength": 11,
+      "hasAuthContent": true
+    },
+    {
+      "name": "Diagnostics",
+      "url": "/diagnostics",
+      "status": 307,
+      "success": false,
+      "contentLength": 11,
+      "hasAuthContent": true
+    },
+    {
+      "name": "Notifications",
+      "url": "/notifications",
+      "status": 200,
+      "success": true,
+      "contentLength": 7858,
+      "hasAuthContent": false
+    },
+    {
+      "name": "Organization Settings",
+      "url": "/organization-settings",
+      "status": 200,
+      "success": true,
+      "contentLength": 7894,
+      "hasAuthContent": false
+    },
+    {
+      "name": "Support",
+      "url": "/support",
+      "status": 307,
+      "success": false,
+      "contentLength": 11,
+      "hasAuthContent": true
+    },
+    {
+      "name": "Settings",
+      "url": "/settings",
+      "status": 307,
+      "success": false,
+      "contentLength": 11,
+      "hasAuthContent": true
+    },
+    {
+      "name": "Subscription",
+      "url": "/subscription",
+      "status": 307,
+      "success": false,
+      "contentLength": 11,
+      "hasAuthContent": true
+    },
+    {
+      "name": "Platform Dashboard",
+      "url": "/platform",
+      "status": 307,
+      "success": false,
+      "contentLength": 15,
+      "hasPlatformContent": false
+    },
+    {
+      "name": "Platform Tenants",
+      "url": "/platform/tenants",
+      "status": 307,
+      "success": false,
+      "contentLength": 15,
+      "hasPlatformContent": false
+    },
+    {
+      "name": "Platform Finance",
+      "url": "/platform/finance",
+      "status": 307,
+      "success": false,
+      "contentLength": 15,
+      "hasPlatformContent": false
+    },
+    {
+      "name": "Platform AI Ops",
+      "url": "/platform/ai-ops",
+      "status": 307,
+      "success": false,
+      "contentLength": 15,
+      "hasPlatformContent": false
+    },
+    {
+      "name": "API /api/v1/accounts/whoami/",
+      "url": "/api/v1/accounts/whoami/",
+      "status": 308,
+      "success": false
+    },
+    {
+      "name": "API /api/v1/advisory/insights/",
+      "url": "/api/v1/advisory/insights/",
+      "status": 308,
+      "success": false
+    },
+    {
+      "name": "API /api/v1/reconciliation/transactions/",
+      "url": "/api/v1/reconciliation/transactions/",
+      "status": 308,
+      "success": false
+    },
+    {
+      "name": "API /api/v1/compliance/filings/",
+      "url": "/api/v1/compliance/filings/",
+      "status": 308,
+      "success": false
+    }
+  ],
+  "summary": {
+    "total": 22,
+    "passed": 6,
+    "failed": 16
+  }
+}

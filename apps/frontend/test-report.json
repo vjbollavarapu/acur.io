@@ -1,0 +1,474 @@
+{
+  "timestamp": "2025-10-25T13:38:40.688Z",
+  "config": {
+    "baseUrl": "http://localhost:3000",
+    "apiBaseUrl": "http://localhost:8000",
+    "testCredentials": {
+      "tenant": {
+        "email": "user@example.com",
+        "password": "password123"
+      },
+      "platform": {
+        "email": "platform@ineat.com",
+        "password": "platform123"
+      }
+    },
+    "timeout": 10000
+  },
+  "summary": {
+    "total": 43,
+    "passed": 22,
+    "failed": 21,
+    "skipped": 0
+  },
+  "apiTests": [
+    {
+      "endpoint": "/api/v1/accounts/auth/login/",
+      "category": "auth",
+      "status": 405,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:36.213Z"
+    },
+    {
+      "endpoint": "/api/v1/accounts/users/register/",
+      "category": "auth",
+      "status": 405,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:36.317Z"
+    },
+    {
+      "endpoint": "/api/v1/accounts/users/me/",
+      "category": "auth",
+      "status": 401,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:36.420Z"
+    },
+    {
+      "endpoint": "/api/v1/accounts/tenants/",
+      "category": "auth",
+      "status": 401,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:36.524Z"
+    },
+    {
+      "endpoint": "/api/v1/platform/auth/login/",
+      "category": "auth",
+      "status": 404,
+      "success": false,
+      "contentType": "text/html; charset=utf-8",
+      "isJson": false,
+      "timestamp": "2025-10-25T13:38:36.630Z"
+    },
+    {
+      "endpoint": "/api/v1/platform/auth/me/",
+      "category": "auth",
+      "status": 404,
+      "success": false,
+      "contentType": "text/html; charset=utf-8",
+      "isJson": false,
+      "timestamp": "2025-10-25T13:38:36.737Z"
+    },
+    {
+      "endpoint": "/api/v1/platform/auth/refresh/",
+      "category": "auth",
+      "status": 404,
+      "success": false,
+      "contentType": "text/html; charset=utf-8",
+      "isJson": false,
+      "timestamp": "2025-10-25T13:38:36.843Z"
+    },
+    {
+      "endpoint": "/api/v1/advisory/insights/",
+      "category": "tenant",
+      "status": 401,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:36.947Z"
+    },
+    {
+      "endpoint": "/api/v1/reconciliation/transactions/",
+      "category": "tenant",
+      "status": 401,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:37.050Z"
+    },
+    {
+      "endpoint": "/api/v1/compliance/tax/filings/",
+      "category": "tenant",
+      "status": 401,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:37.153Z"
+    },
+    {
+      "endpoint": "/api/v1/compliance/tax/rules/",
+      "category": "tenant",
+      "status": 401,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:37.256Z"
+    },
+    {
+      "endpoint": "/api/v1/accounts/tenants/",
+      "category": "tenant",
+      "status": 401,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:37.359Z"
+    },
+    {
+      "endpoint": "/api/v1/accounts/tenants/",
+      "category": "tenant",
+      "status": 401,
+      "success": false,
+      "contentType": "application/json",
+      "isJson": true,
+      "timestamp": "2025-10-25T13:38:37.463Z"
+    },
+    {
+      "endpoint": "/api/v1/platform/tenants/",
+      "category": "platform",
+      "status": 404,
+      "success": false,
+      "contentType": "text/html; charset=utf-8",
+      "isJson": false,
+      "timestamp": "2025-10-25T13:38:37.570Z"
+    },
+    {
+      "endpoint": "/api/v1/platform/finance/",
+      "category": "platform",
+      "status": 404,
+      "success": false,
+      "contentType": "text/html; charset=utf-8",
+      "isJson": false,
+      "timestamp": "2025-10-25T13:38:37.677Z"
+    },
+    {
+      "endpoint": "/api/v1/platform/finance/revenue/",
+      "category": "platform",
+      "status": 404,
+      "success": false,
+      "contentType": "text/html; charset=utf-8",
+      "isJson": false,
+      "timestamp": "2025-10-25T13:38:37.784Z"
+    },
+    {
+      "endpoint": "/api/v1/platform/ai-ops/",
+      "category": "platform",
+      "status": 404,
+      "success": false,
+      "contentType": "text/html; charset=utf-8",
+      "isJson": false,
+      "timestamp": "2025-10-25T13:38:37.891Z"
+    },
+    {
+      "endpoint": "/api/v1/platform/ai-ops/insights/",
+      "category": "platform",
+      "status": 404,
+      "success": false,
+      "contentType": "text/html; charset=utf-8",
+      "isJson": false,
+      "timestamp": "2025-10-25T13:38:37.997Z"
+    },
+    {
+      "endpoint": "/api/v1/platform/analytics/",
+      "category": "platform",
+      "status": 404,
+      "success": false,
+      "contentType": "text/html; charset=utf-8",
+      "isJson": false,
+      "timestamp": "2025-10-25T13:38:38.103Z"
+    }
+  ],
+  "pageTests": [
+    {
+      "page": "/",
+      "category": "public",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:38.232Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/auth/login",
+      "category": "public",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:38.368Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/auth/register",
+      "category": "public",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:38.501Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/platform/login",
+      "category": "public",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:38.629Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/dashboard",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:38.767Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/reconciliation",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:38.900Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/compliance",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:39.027Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/advisory",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:39.152Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/diagnostics",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:39.281Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/notifications",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:39.409Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/organization-settings",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:39.544Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/support",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:39.676Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/settings",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:39.809Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/subscription",
+      "category": "tenant",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:39.938Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/platform",
+      "category": "platform",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:40.067Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/platform/tenants",
+      "category": "platform",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:40.197Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/platform/finance",
+      "category": "platform",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:40.326Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    },
+    {
+      "page": "/platform/ai-ops",
+      "category": "platform",
+      "status": 200,
+      "success": true,
+      "contentType": "text/html; charset=utf-8",
+      "timestamp": "2025-10-25T13:38:40.460Z",
+      "hasContent": true,
+      "hasTitle": true,
+      "hasReactRoot": false
+    }
+  ],
+  "userFlowTests": [
+    {
+      "step": "Landing Page",
+      "url": "/",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "success": true,
+      "timestamp": "2025-10-25T13:38:40.583Z"
+    },
+    {
+      "step": "Registration Page",
+      "url": "/auth/register",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "success": true,
+      "timestamp": "2025-10-25T13:38:40.608Z"
+    },
+    {
+      "step": "Login Page",
+      "url": "/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "success": true,
+      "timestamp": "2025-10-25T13:38:40.627Z"
+    },
+    {
+      "step": "Dashboard (Protected)",
+      "url": "/dashboard",
+      "expectedStatus": 302,
+      "actualStatus": 200,
+      "success": false,
+      "timestamp": "2025-10-25T13:38:40.650Z"
+    },
+    {
+      "step": "Platform Login",
+      "url": "/platform/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "success": true,
+      "timestamp": "2025-10-25T13:38:40.666Z"
+    },
+    {
+      "step": "Platform Dashboard (Protected)",
+      "url": "/platform",
+      "expectedStatus": 302,
+      "actualStatus": 200,
+      "success": false,
+      "timestamp": "2025-10-25T13:38:40.688Z"
+    }
+  ],
+  "recommendations": [
+    {
+      "type": "API Issues",
+      "message": "19 API endpoints failed. Check backend server status.",
+      "endpoints": [
+        "/api/v1/accounts/auth/login/",
+        "/api/v1/accounts/users/register/",
+        "/api/v1/accounts/users/me/",
+        "/api/v1/accounts/tenants/",
+        "/api/v1/platform/auth/login/",
+        "/api/v1/platform/auth/me/",
+        "/api/v1/platform/auth/refresh/",
+        "/api/v1/advisory/insights/",
+        "/api/v1/reconciliation/transactions/",
+        "/api/v1/compliance/tax/filings/",
+        "/api/v1/compliance/tax/rules/",
+        "/api/v1/accounts/tenants/",
+        "/api/v1/accounts/tenants/",
+        "/api/v1/platform/tenants/",
+        "/api/v1/platform/finance/",
+        "/api/v1/platform/finance/revenue/",
+        "/api/v1/platform/ai-ops/",
+        "/api/v1/platform/ai-ops/insights/",
+        "/api/v1/platform/analytics/"
+      ]
+    }
+  ]
+}

@@ -17,7 +17,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# Python build artifacts (root-level only; Next.js apps use apps/*/lib/)
+/lib/
 lib64/
 parts/
 sdist/

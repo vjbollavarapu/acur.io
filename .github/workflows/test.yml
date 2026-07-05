@@ -65,7 +65,7 @@ jobs:
     - name: 🔧 Set up environment
       run: |
         cd apps/backend
-        cp env.example .env
+        cp .env.example .env
         echo "DEBUG=True" >> .env
         echo "SECRET_KEY=test-secret-key" >> .env
         echo "POSTGRES_DB=acurio_test" >> .env
@@ -209,7 +209,7 @@ jobs:
     - name: 🔧 Set up backend environment
       run: |
         cd apps/backend
-        cp env.example .env
+        cp .env.example .env
         echo "DEBUG=True" >> .env
         echo "SECRET_KEY=test-secret-key" >> .env
         echo "POSTGRES_DB=acurio_test" >> .env
@@ -301,7 +301,7 @@ jobs:
     - name: 🔧 Set up environment
       run: |
         cd apps/backend
-        cp env.example .env
+        cp .env.example .env
         echo "DEBUG=True" >> .env
         echo "SECRET_KEY=test-secret-key" >> .env
         echo "POSTGRES_DB=acurio_test" >> .env
